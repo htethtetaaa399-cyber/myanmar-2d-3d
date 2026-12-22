@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Myanmar 2D 3D</title>
+<style>
+body{background:#101522;color:white;font-family:Arial;text-align:center;padding:20px}
+.card{background:#1d293d;padding:20px;margin:15px 0;border-radius:12px}
+input,select,button{padding:13px;margin:8px;width:90%;border:0;border-radius:8px}
+button{background:#19a879;color:white;font-weight:bold}
+#result{font-size:36px;color:#ffce54}
+</style>
+</head>
+<body>
+<h2>🇲🇲 Myanmar 2D 3D</h2>
+<div class="card">
+<h3>နောက်ဆုံးရလဒ်</h3>
+<div id="result">--</div>
+</div>
+<div class="card">
+<h3>ရလဒ်ထည့်ရန်</h3>
+<select id="type"><option>2D</option><option>3D</option></select>
+<input type="date" id="date">
+<input id="num" placeholder="ရလဒ်ထည့်ပါ" inputmode="numeric">
+<button onclick="add()">သိမ်းဆည်းမည်</button>
+</div>
+<div class="card"><h3>မှတ်တမ်း</h3><div id="history"></div></div>
+<script>
+let data=JSON.parse(localStorage.getItem('m2d')||'[]');
+function add(){
+let n=document.getElementById('num').value.trim();
+let t=document.getElementById('type').value;
+if(!/^\d+$/.test(n)||n.length!==(t==='2D'?2:3)){alert('ရလဒ်အရေအတွက် မှန်အောင်ထည့်ပါ');return}
+data.unshift({n,t,d:document.getElementById('date').value});
+localStorage.setItem('m2d',JSON.stringify(data));show();
+}
+function show(){
+document.getElementById('result').innerText=data.length?data[0].n:'--';
+document.getElementById('history').innerHTML=data.map(x=>'<p>'+x.t+' | '+x.d+' | '+x.n+'</p>').join('');
+}
+document.getElementById('date').value=new Date().toISOString().slice(0,10);
+show();
+</script>
+</body>
+</html>
